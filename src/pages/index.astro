@@ -1,91 +1,230 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
+
+const automationPaths = [
+  {
+    title: 'Model the ROI',
+    copy: 'Estimate savings, payback, and the automation cases that deserve budget first.',
+    href: '/ai-roi-calculator',
+    label: 'Open AI ROI Calculator',
+    accent: 'from-brand-500 to-signal-pink'
+  },
+  {
+    title: 'Protect ecommerce margin',
+    copy: 'Find real break-even ROAS before scaling ad spend or changing acquisition targets.',
+    href: '/shopify-roas-calculator',
+    label: 'Open ROAS Calculator',
+    accent: 'from-signal-blue to-signal-cyan'
+  },
+  {
+    title: 'Standardize the process',
+    copy: 'Turn messy process notes into SOP drafts with owners, checks, and escalation paths.',
+    href: '/sop-generator',
+    label: 'Generate SOP',
+    accent: 'from-signal-green to-signal-cyan'
+  }
+];
+
+const useCases = [
+  ['Lead handoff', 'Route qualified leads, notify owners, and keep follow-up tasks from slipping.'],
+  ['Customer support', 'Classify requests, summarize context, and escalate issues with clearer ownership.'],
+  ['Ecommerce ops', 'Sync inventory checks, order issue reviews, and profitability decision steps.'],
+  ['Internal SOPs', 'Create repeatable workflows for onboarding, QA, publishing, and reporting.']
+];
+
+const buildSteps = [
+  ['01', 'Diagnose', 'Map the workflow, time cost, failure points, and business impact.'],
+  ['02', 'Prioritize', 'Use ROI, ROAS, and process readiness to pick the first automation.'],
+  ['03', 'Launch', 'Build the workflow with ownership, controls, and a measurable success metric.']
+];
 ---
 <MainLayout
-  title="AIUXSLabs — Free AI Tools for SMB, Ecommerce & B2B Automation"
-  description="Use free AI tools to make faster business decisions: calculate AI ROI, find Shopify break-even ROAS, and generate SOPs your team can execute."
+  title="AIUXLabs — AI Automation Tools and Services for SMB Teams"
+  description="Use free AI automation tools and service workflows to model ROI, protect ecommerce margin, and standardize operations."
   canonicalPath="/"
 >
-  <section class="rounded-[28px] bg-gradient-to-b from-brand-50 via-white to-white p-8 sm:p-12">
-    <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">Free AI Tools for SMB, Ecommerce, and B2B Teams</h1>
-    <p class="mt-4 max-w-3xl text-lg text-slate-700">Free AI business tools for SMB growth.</p>
-    <div class="mt-7 flex flex-wrap gap-3">
-      <a href="/ai-roi-calculator" class="rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white no-underline shadow-sm">Open AI ROI Calculator</a>
-      <a href="#tools" class="rounded-xl border border-slate-300 px-5 py-3 font-semibold no-underline">See all tools</a>
+  <section class="section-pad overflow-hidden text-center">
+    <div class="mx-auto max-w-5xl">
+      <p class="eyebrow">AI automation systems for growing teams</p>
+      <h1 class="mt-6 text-5xl font-black leading-[1.02] text-slate-950 sm:text-7xl">
+        Automate the work that slows down growth
+      </h1>
+      <p class="mx-auto mt-6 max-w-3xl text-lg font-medium leading-8 text-slate-600 sm:text-xl">
+        AIUXLabs helps SMB, ecommerce, and operations teams identify the right workflows, model the upside, and turn repeatable work into reliable automations.
+      </p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/ai-roi-calculator" class="btn-primary">Start with free tools</a>
+        <a href="/automation-service" class="btn-secondary">Explore services</a>
+      </div>
+      <div class="mx-auto mt-7 grid max-w-3xl gap-3 text-sm font-bold text-slate-600 sm:grid-cols-3">
+        <div class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">3 free decision tools</div>
+        <div class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">SMB and ecommerce focus</div>
+        <div class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">Service-ready workflows</div>
+      </div>
+    </div>
+
+    <div class="app-frame mx-auto mt-14 max-w-6xl overflow-hidden text-left">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
+        <div class="flex items-center gap-2">
+          <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+          <span class="h-3 w-3 rounded-full bg-[#ffbd2e]"></span>
+          <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-bold text-slate-500">
+          <span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">ROI</span>
+          <span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">SOP</span>
+          <span class="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200">Automation</span>
+        </div>
+      </div>
+      <div class="grid gap-0 lg:grid-cols-[260px_1fr_330px]">
+        <aside class="border-b border-slate-200 bg-slate-950 p-5 text-white lg:border-b-0 lg:border-r">
+          <p class="text-xs font-bold uppercase text-brand-200">Workspace</p>
+          <div class="mt-5 space-y-2 text-sm">
+            <div class="rounded-lg bg-white/10 px-3 py-2 font-bold">Automation roadmap</div>
+            <div class="rounded-lg px-3 py-2 text-slate-300">ROI scenarios</div>
+            <div class="rounded-lg px-3 py-2 text-slate-300">SOP library</div>
+            <div class="rounded-lg px-3 py-2 text-slate-300">Launch checklist</div>
+          </div>
+        </aside>
+        <div class="bg-white p-5 sm:p-7">
+          <div class="rounded-lg border border-brand-100 bg-brand-50 p-5">
+            <p class="text-xs font-bold uppercase text-brand-700">Automation builder</p>
+            <h2 class="mt-3 text-2xl font-black text-slate-950">When a workflow repeats weekly, turn it into an owned system.</h2>
+            <p class="mt-3 leading-7 text-slate-600">Define the trigger, add AI review, assign the owner, and track the result before scaling.</p>
+          </div>
+          <div class="mt-5 grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-slate-200 p-4">
+              <p class="text-xs font-bold uppercase text-slate-500">Trigger</p>
+              <p class="mt-2 font-bold text-slate-950">New lead, order issue, or process request</p>
+            </div>
+            <div class="rounded-lg border border-slate-200 p-4">
+              <p class="text-xs font-bold uppercase text-slate-500">AI action</p>
+              <p class="mt-2 font-bold text-slate-950">Summarize, classify, enrich, or draft</p>
+            </div>
+            <div class="rounded-lg border border-slate-200 p-4">
+              <p class="text-xs font-bold uppercase text-slate-500">Outcome</p>
+              <p class="mt-2 font-bold text-slate-950">Owner, SOP, metric, and next step</p>
+            </div>
+          </div>
+        </div>
+        <aside class="border-t border-slate-200 bg-slate-50 p-5 lg:border-l lg:border-t-0">
+          <p class="text-xs font-bold uppercase text-slate-500">Readiness score</p>
+          <div class="mt-4 rounded-lg bg-white p-4 shadow-sm ring-1 ring-slate-200">
+            <div class="flex items-end justify-between">
+              <p class="text-4xl font-black text-slate-950">84</p>
+              <p class="text-sm font-bold text-signal-green">High fit</p>
+            </div>
+            <div class="mt-4 h-2 rounded-full bg-slate-100">
+              <div class="h-2 w-10/12 rounded-full bg-gradient-to-r from-brand-500 via-signal-pink to-signal-orange"></div>
+            </div>
+          </div>
+          <div class="mt-4 space-y-3">
+            <div class="rounded-lg bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <p class="text-sm font-bold text-slate-950">Monthly savings</p>
+              <p class="mt-1 text-2xl font-black text-brand-700">$4,800</p>
+            </div>
+            <div class="rounded-lg bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <p class="text-sm font-bold text-slate-950">Payback window</p>
+              <p class="mt-1 text-2xl font-black text-slate-950">2.1 months</p>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section id="tools" class="mt-8 grid gap-5 md:grid-cols-3">
-    <article class="rounded-[28px] bg-gradient-to-b from-sky-100 to-sky-50 p-6 shadow-sm ring-1 ring-sky-200">
-      <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm">📈</div>
-      <h2 class="text-2xl font-semibold">AI ROI Calculator</h2>
-      <p class="mt-3 text-slate-700">Estimate payback and ROI horizons from AI adoption decisions.</p>
-      <a class="mt-5 inline-block font-semibold text-slate-900" href="/ai-roi-calculator">Use tool</a>
-    </article>
-
-    <article class="rounded-[28px] bg-gradient-to-b from-teal-100 to-teal-50 p-6 shadow-sm ring-1 ring-teal-200">
-      <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm">💹</div>
-      <h2 class="text-2xl font-semibold">Shopify ROAS Calculator</h2>
-      <p class="mt-3 text-slate-700">Find your break-even ROAS, CPA, and realistic profitability range.</p>
-      <a class="mt-5 inline-block font-semibold text-slate-900" href="/shopify-roas-calculator">Use tool</a>
-    </article>
-
-    <article class="rounded-[28px] bg-gradient-to-b from-emerald-100 to-emerald-50 p-6 shadow-sm ring-1 ring-emerald-200">
-      <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm">🧩</div>
-      <h2 class="text-2xl font-semibold">SOP Generator</h2>
-      <p class="mt-3 text-slate-700">Turn messy process notes into consistent SOP drafts your team can run.</p>
-      <a class="mt-5 inline-block font-semibold text-slate-900" href="/sop-generator">Use tool</a>
-    </article>
+  <section id="tools" class="section-pad">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow">Free tools</p>
+      <h2 class="mt-5 text-4xl font-black leading-tight text-slate-950 sm:text-5xl">Start with the decision layer</h2>
+      <p class="mt-4 text-lg leading-8 text-slate-600">Before building another workflow, calculate the impact and standardize the process your team will actually run.</p>
+    </div>
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+      {automationPaths.map((item) => (
+        <article class="surface-card">
+          <div class={`h-2 w-24 rounded-full bg-gradient-to-r ${item.accent}`}></div>
+          <h3 class="mt-6 text-2xl font-black text-slate-950">{item.title}</h3>
+          <p class="mt-3 leading-7 text-slate-600">{item.copy}</p>
+          <a href={item.href} class="mt-6 inline-flex font-bold text-brand-700 no-underline hover:text-brand-800">{item.label}</a>
+        </article>
+      ))}
+    </div>
   </section>
 
-  <section class="mt-10 grid gap-5 lg:grid-cols-2">
-    <article class="rounded-[28px] bg-gradient-to-b from-brand-50 to-white p-7 shadow-sm ring-1 ring-brand-100">
-      <h2 class="text-3xl font-semibold">Who it’s for</h2>
-      <ul class="mt-4 list-disc space-y-1 pl-5 text-slate-700">
-        <li>SMB owners</li>
-        <li>Ecommerce operators</li>
-        <li>B2B teams and agencies</li>
-      </ul>
-    </article>
-
-    <article class="rounded-[28px] bg-gradient-to-b from-slate-100 to-white p-7 shadow-sm ring-1 ring-slate-200">
-      <h2 class="text-3xl font-semibold">How it works</h2>
-      <ol class="mt-4 list-decimal space-y-1 pl-5 text-slate-700">
-        <li>Pick tool</li>
-        <li>Input numbers/context</li>
-        <li>Get actionable output</li>
-      </ol>
-    </article>
-  </section>
-
-  <section class="mt-8 rounded-[28px] bg-gradient-to-b from-brand-100 to-brand-50 p-7 shadow-sm ring-1 ring-brand-200">
-    <h2 class="text-3xl font-semibold">Proof & trust</h2>
-    <p class="mt-3 text-slate-700">Built for practical decisions, not vanity metrics.</p>
-    <div class="mt-4 grid gap-3 md:grid-cols-3">
-      <div class="rounded-xl bg-white/80 p-4 ring-1 ring-brand-100">
-        <p class="text-sm text-slate-700">Estimate AI investment payback before rollout.</p>
+  <section class="section-pad">
+    <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div>
+        <p class="eyebrow">Use cases</p>
+        <h2 class="mt-5 text-4xl font-black leading-tight text-slate-950 sm:text-5xl">Automations for the work your team repeats</h2>
+        <p class="mt-5 text-lg leading-8 text-slate-600">The best first automation is usually boring, frequent, measurable, and easy to assign. AIUXLabs focuses there first.</p>
+        <a href="/automation-service" class="btn-secondary mt-7">See automation service</a>
       </div>
-      <div class="rounded-xl bg-white/80 p-4 ring-1 ring-brand-100">
-        <p class="text-sm text-slate-700">Set profitable ad targets before scaling spend.</p>
-      </div>
-      <div class="rounded-xl bg-white/80 p-4 ring-1 ring-brand-100">
-        <p class="text-sm text-slate-700">Standardize operations with repeatable SOP templates.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {useCases.map(([title, copy]) => (
+          <article class="soft-card">
+            <h3 class="text-xl font-black text-slate-950">{title}</h3>
+            <p class="mt-3 leading-7 text-slate-600">{copy}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="mt-8 rounded-[28px] bg-white p-7 shadow-sm ring-1 ring-slate-200">
-    <h2 class="text-3xl font-semibold">Explore more resources</h2>
-    <div class="mt-4 grid gap-3 md:grid-cols-3">
-      <a href="/ai-roi-calculator" class="rounded-xl bg-slate-50 p-4 font-medium no-underline ring-1 ring-slate-200">ROI guides</a>
-      <a href="/shopify-roas-calculator" class="rounded-xl bg-slate-50 p-4 font-medium no-underline ring-1 ring-slate-200">Ecommerce profitability</a>
-      <a href="/sop-generator" class="rounded-xl bg-slate-50 p-4 font-medium no-underline ring-1 ring-slate-200">SOP automation playbooks</a>
+  <section class="section-pad">
+    <div class="rounded-lg bg-slate-950 p-6 text-white shadow-[0_30px_90px_rgba(15,23,42,0.18)] sm:p-10">
+      <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div>
+          <p class="text-xs font-bold uppercase text-brand-200">Build path</p>
+          <h2 class="mt-4 text-4xl font-black leading-tight sm:text-5xl">From idea to launched workflow without guesswork</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-300">Use calculators to pick the right workflow, then turn the process into an automation with controls your team can maintain.</p>
+        </div>
+        <div class="grid gap-4">
+          {buildSteps.map(([number, title, copy]) => (
+            <article class="rounded-lg bg-white p-5 text-slate-950">
+              <div class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-sm font-black text-brand-700">{number}</span>
+                <div>
+                  <h3 class="text-xl font-black">{title}</h3>
+                  <p class="mt-2 leading-7 text-slate-600">{copy}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="mt-8 rounded-[28px] bg-brand-700 p-8 text-white">
-    <h2 class="text-3xl font-semibold">Start with AI ROI Calculator</h2>
-    <p class="mt-3 max-w-2xl text-brand-50">Validate impact first, then prioritize the highest-return workflows.</p>
-    <a href="/ai-roi-calculator" class="mt-6 inline-block rounded-xl bg-white px-5 py-3 font-semibold text-brand-700 no-underline">Start now</a>
+  <section class="section-pad">
+    <div class="grid gap-5 lg:grid-cols-3">
+      <article class="surface-card lg:col-span-2">
+        <p class="eyebrow">Services</p>
+        <h2 class="mt-5 text-4xl font-black leading-tight text-slate-950">Need the automation built for you?</h2>
+        <p class="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Move from free planning tools into a practical automation buildout for ecommerce, ops, or internal process systems.</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="/ecommerce-automation-service" class="btn-primary">Ecommerce automation</a>
+          <a href="/ops-automation-service" class="btn-secondary">Operations automation</a>
+        </div>
+      </article>
+      <article class="surface-card bg-gradient-to-br from-brand-50 via-white to-cyan-50">
+        <p class="text-xs font-bold uppercase text-brand-700">What we ship</p>
+        <ul class="mt-5 space-y-3 text-sm font-bold text-slate-700">
+          <li>Workflow map and ROI case</li>
+          <li>Automation spec and launch checklist</li>
+          <li>SOP draft and ownership model</li>
+          <li>Measurement and iteration plan</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-8 rounded-lg bg-slate-950 p-8 text-center text-white sm:p-12">
+    <p class="text-xs font-bold uppercase text-brand-200">Get started</p>
+    <h2 class="mx-auto mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-5xl">Find the automation that pays for itself first</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg leading-8 text-slate-300">Run the ROI calculator, compare your options, and use the result as the starting point for your automation roadmap.</p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="/ai-roi-calculator" class="btn-primary">Calculate AI ROI</a>
+      <a href="/signup" class="btn-secondary">Create account</a>
+    </div>
   </section>
 </MainLayout>

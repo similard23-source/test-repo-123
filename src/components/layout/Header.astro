@@ -1,16 +1,25 @@
 ---
 import Container from './Container.astro';
 ---
-<header class="border-b border-slate-200 bg-white/90 backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
   <Container>
-    <div class="flex h-16 items-center justify-between">
-      <a href="/" class="text-lg font-semibold text-brand-700 no-underline">AIUXSLABS</a>
-      <nav class="flex items-center gap-5 text-sm">
-        <a href="/ai-roi-calculator">AI ROI</a>
-        <a href="/shopify-roas-calculator">Shopify ROAS</a>
-        <a href="/sop-generator">SOP Generator</a>
-        <a href="/login" class="rounded-md border border-slate-300 px-3 py-1.5 no-underline">Log in</a>
+    <div class="flex h-20 items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 text-base font-black text-slate-950 no-underline">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-950 text-xs font-black text-white shadow-lg shadow-brand-500/20">AI</span>
+        <span>AIUXLabs</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-700 md:flex">
+        <a class="no-underline hover:text-brand-700" href="/automation-service">Services</a>
+        <a class="no-underline hover:text-brand-700" href="/ai-roi-calculator">AI ROI</a>
+        <a class="no-underline hover:text-brand-700" href="/shopify-roas-calculator">ROAS</a>
+        <a class="no-underline hover:text-brand-700" href="/sop-generator">SOPs</a>
       </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="/login" class="hidden rounded-full px-4 py-2 text-sm font-bold text-slate-700 no-underline hover:text-brand-700 sm:inline-flex">Log in</a>
+        <a href="/signup" class="btn-primary px-4 py-2.5">Sign up</a>
+      </div>
     </div>
   </Container>
 </header>

@@ -1,9 +1,56 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+
+const deliverables = [
+  'Workflow audit and automation opportunity map',
+  'ROI-backed priority list for the first build',
+  'Implementation spec with triggers, owners, and controls',
+  'SOP handoff and measurement plan'
+];
 ---
-<MainLayout title="Automation Service | AIUXSLABS" description="AI automation service for SMB teams." canonicalPath="/automation-service">
-  <section class="rounded-lg border border-slate-200 bg-white p-6">
-    <h1 class="text-3xl font-semibold">Automation Service</h1>
-    <p class="mt-2 text-slate-700">We help SMB teams design and implement practical AI automation workflows.</p>
+<MainLayout title="Automation Service | AIUXLabs" description="AI automation service for SMB teams." canonicalPath="/automation-service">
+  <section class="section-pad">
+    <div class="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+      <div>
+        <p class="eyebrow">AI automation service</p>
+        <h1 class="mt-6 text-5xl font-black leading-tight text-slate-950 sm:text-6xl">Turn repeatable work into measurable systems</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">We help SMB teams choose, design, and launch practical AI automations with clear ownership and business impact.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/signup" class="btn-primary">Request automation plan</a>
+          <a href="/ai-roi-calculator" class="btn-secondary">Calculate ROI first</a>
+        </div>
+      </div>
+      <div class="app-frame overflow-hidden">
+        <div class="border-b border-slate-200 bg-slate-50 px-5 py-4 text-xs font-bold uppercase text-slate-500">Service workflow</div>
+        <div class="grid gap-4 p-5">
+          {deliverables.map((item, index) => (
+            <div class="rounded-lg border border-slate-200 bg-white p-4">
+              <p class="text-xs font-bold uppercase text-brand-700">Phase {index + 1}</p>
+              <p class="mt-2 font-bold text-slate-950">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   </section>
+
+  <section class="section-pad">
+    <div class="grid gap-5 md:grid-cols-3">
+      <article class="surface-card">
+        <h2 class="text-2xl font-black text-slate-950">Diagnose</h2>
+        <p class="mt-3 leading-7 text-slate-600">Find where time, errors, and handoffs are costing the team the most.</p>
+      </article>
+      <article class="surface-card">
+        <h2 class="text-2xl font-black text-slate-950">Design</h2>
+        <p class="mt-3 leading-7 text-slate-600">Define triggers, AI actions, owners, exceptions, and measurement before buildout.</p>
+      </article>
+      <article class="surface-card">
+        <h2 class="text-2xl font-black text-slate-950">Launch</h2>
+        <p class="mt-3 leading-7 text-slate-600">Ship the workflow with SOPs, QA checks, and a practical iteration cadence.</p>
+      </article>
+    </div>
+  </section>
+
+  <CTASection title="Build your first high-fit automation" copy="Start with the workflow that is frequent, measurable, and painful enough to pay back quickly." href="/signup" label="Request plan" />
 </MainLayout>

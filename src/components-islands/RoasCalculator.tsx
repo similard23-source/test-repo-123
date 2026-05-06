@@ -44,13 +44,13 @@ export default function RoasCalculator() {
   const result = useMemo(() => calculateRoas({ ...form, cacMode }), [form, cacMode]);
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
+    <div className="grid gap-5 md:grid-cols-2">
+      <div className="surface-card space-y-3">
         {roasFields.map((field) => (
           <label key={field.key} className="block text-sm">
-            <span className="mb-1 block font-medium">{field.label}</span>
+            <span className="mb-1.5 block font-bold text-slate-700">{field.label}</span>
             <input
-              className="w-full rounded border border-slate-300 px-3 py-2"
+              className="input-control"
               type="number"
               step={field.step}
               value={form[field.key]}
@@ -60,9 +60,9 @@ export default function RoasCalculator() {
         ))}
 
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">CAC mode</span>
+          <span className="mb-1.5 block font-bold text-slate-700">CAC mode</span>
           <select
-            className="w-full rounded border border-slate-300 px-3 py-2"
+            className="input-control"
             value={cacMode}
             onChange={(e) => setCacMode(e.target.value as RoasInputs['cacMode'])}
           >
@@ -72,41 +72,41 @@ export default function RoasCalculator() {
         </label>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-4">
-        <h3 className="text-base font-semibold text-slate-900">Profitability readout</h3>
+      <div className="surface-card">
+        <h3 className="text-xl font-black text-slate-950">Profitability readout</h3>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-md bg-brand-50 p-3">
-            <p className="text-xs uppercase tracking-wide text-brand-700">Break-even ROAS</p>
-            <p className="mt-1 text-2xl font-bold text-brand-700">{result.breakEvenRoas.toFixed(2)}x</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg bg-brand-50 p-4 ring-1 ring-brand-100">
+            <p className="text-xs font-bold uppercase text-brand-700">Break-even ROAS</p>
+            <p className="mt-1 text-3xl font-black text-brand-700">{result.breakEvenRoas.toFixed(2)}x</p>
           </div>
-          <div className="rounded-md bg-slate-50 p-3">
-            <p className="text-xs uppercase tracking-wide text-slate-600">Break-even CPA</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900">{money(result.breakEvenCpa)}</p>
+          <div className="rounded-lg bg-slate-50 p-4 ring-1 ring-slate-200">
+            <p className="text-xs font-bold uppercase text-slate-600">Break-even CPA</p>
+            <p className="mt-1 text-3xl font-black text-slate-950">{money(result.breakEvenCpa)}</p>
           </div>
         </div>
 
-        <div className="mt-3 rounded-md border border-slate-200 p-3">
-          <p className="text-xs uppercase tracking-wide text-slate-600">Per-order economics</p>
-          <p className="mt-1 text-xl font-semibold text-slate-900">Profit per order: {money(result.profitPerOrder)}</p>
+        <div className="mt-3 rounded-lg border border-slate-200 p-4">
+          <p className="text-xs font-bold uppercase text-slate-600">Per-order economics</p>
+          <p className="mt-1 text-xl font-black text-slate-950">Profit per order: {money(result.profitPerOrder)}</p>
         </div>
 
-        <div className="mt-3 rounded-md border border-slate-200 p-3">
-          <p className="text-xs uppercase tracking-wide text-slate-600">Target ROAS range</p>
-          <p className="mt-1 text-xl font-semibold text-slate-900">{result.targetRoasLow.toFixed(2)}x - {result.targetRoasHigh.toFixed(2)}x</p>
+        <div className="mt-3 rounded-lg border border-slate-200 p-4">
+          <p className="text-xs font-bold uppercase text-slate-600">Target ROAS range</p>
+          <p className="mt-1 text-xl font-black text-slate-950">{result.targetRoasLow.toFixed(2)}x - {result.targetRoasHigh.toFixed(2)}x</p>
         </div>
 
-        <div className="mt-3 rounded-md border border-brand-200 bg-brand-50 p-3">
-          <p className="text-xs uppercase tracking-wide text-brand-700">CAC mode note</p>
+        <div className="mt-3 rounded-lg border border-brand-200 bg-brand-50 p-4">
+          <p className="text-xs font-bold uppercase text-brand-700">CAC mode note</p>
           <p className="mt-1 text-sm text-brand-700">{result.modeNote}</p>
         </div>
 
-        <div className="mt-4 rounded-xl border-2 border-brand-300 bg-brand-100 p-4 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Basic mode</p>
+        <div className="mt-4 rounded-lg border border-brand-200 bg-brand-50 p-4 shadow-sm">
+          <p className="text-xs font-bold uppercase text-brand-700">Basic mode</p>
           <p className="mt-1 text-sm text-slate-800">
             This is a baseline calculator. For advanced and more accurate profitability modeling, create an account.
           </p>
-          <a href="/signup" className="mt-3 inline-block rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white no-underline">
+          <a href="/signup" className="btn-primary mt-3 px-4 py-2 text-sm">
             Unlock advanced calculator
           </a>
         </div>

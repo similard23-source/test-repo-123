@@ -7,7 +7,7 @@ export type SEOConfig = {
 };
 
 export const defaultSEO = {
-  siteName: 'AIUXSLABS',
+  siteName: 'AIUXLabs',
   twitterHandle: '@aiuxslabs',
   defaultImage: '/og-default.jpg'
 };

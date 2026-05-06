@@ -22,9 +22,9 @@ const { title, description, canonicalPath, noindex = false } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icon-192.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#6d28d9" />
     <SEOHead title={title} description={description} canonicalPath={canonicalPath} noindex={noindex} />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EZD0CZG6J"></script>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-9EZD0CZG6J"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {dataLayer.push(arguments);}
@@ -34,7 +34,7 @@ const { title, description, canonicalPath, noindex = false } = Astro.props;
   </head>
   <body>
     <Header />
-    <main class="py-8 sm:py-10">
+    <main class="py-6 sm:py-8">
       <Container>
         <slot />
       </Container>

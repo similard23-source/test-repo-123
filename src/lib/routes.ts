@@ -1,4 +1,4 @@
-export const SITE_NAME = 'AIUXSLABS';
+export const SITE_NAME = 'AIUXLabs';
 
 export const PUBLIC_ROUTES = [
   '/',
