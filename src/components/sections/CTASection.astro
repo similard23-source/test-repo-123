@@ -8,8 +8,13 @@ interface Props {
 
 const { title, copy, href = '/signup', label = 'Create free account' } = Astro.props;
 ---
-<section class="rounded-xl bg-brand-700 p-8 text-white">
-  <h2 class="text-2xl font-semibold">{title}</h2>
-  <p class="mt-2 max-w-2xl text-brand-50">{copy}</p>
-  <a href={href} class="mt-5 inline-block rounded-md bg-white px-4 py-2 font-semibold text-brand-700 no-underline">{label}</a>
+<section class="overflow-hidden rounded-lg bg-slate-950 p-8 text-white shadow-[0_30px_90px_rgba(15,23,42,0.18)] sm:p-10">
+  <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <p class="text-xs font-bold uppercase text-brand-200">Next step</p>
+      <h2 class="mt-2 text-3xl font-black leading-tight sm:text-4xl">{title}</h2>
+      <p class="mt-3 max-w-2xl text-slate-300">{copy}</p>
+    </div>
+    <a href={href} class="btn-primary">{label}</a>
+  </div>
 </section>

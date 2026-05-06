@@ -3,10 +3,10 @@ interface Props { items: Array<{ label: string; href: string }> }
 const { items } = Astro.props;
 ---
 <nav aria-label="Breadcrumb">
-  <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+  <ol class="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-600">
     {items.map((item, index) => (
       <li>
-        <a href={item.href}>{item.label}</a>{index < items.length - 1 ? ' / ' : ''}
+        <a class="no-underline hover:text-brand-700" href={item.href}>{item.label}</a>{index < items.length - 1 ? <span class="ml-2 text-slate-300">/</span> : ''}
       </li>
     ))}
   </ol>

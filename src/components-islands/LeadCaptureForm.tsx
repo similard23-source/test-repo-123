@@ -1,3 +1,4 @@
+import type { SyntheticEvent } from 'react';
 import { useState } from 'react';
 
 type Props = {
@@ -10,7 +11,7 @@ export default function LeadCaptureForm({ sourcePage, buttonLabel = 'Get custom 
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus('');
     setLoading(true);
@@ -34,13 +35,13 @@ export default function LeadCaptureForm({ sourcePage, buttonLabel = 'Get custom 
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end">
+    <form onSubmit={onSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
       <label className="flex-1 text-sm">
-        <span className="mb-1 block">Work email</span>
+        <span className="mb-1.5 block font-bold">Work email</span>
         <input
           type="email"
           required
-          className="w-full rounded border border-slate-300 px-3 py-2 text-slate-900"
+          className="input-control text-slate-950"
           placeholder="you@company.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -49,7 +50,7 @@ export default function LeadCaptureForm({ sourcePage, buttonLabel = 'Get custom 
       <button
         type="submit"
         disabled={loading}
-        className="rounded bg-white px-4 py-2 font-semibold text-brand-700 disabled:opacity-70"
+        className="rounded-full bg-white px-5 py-3 font-bold text-brand-700 shadow-sm disabled:opacity-70"
       >
         {loading ? 'Submitting...' : buttonLabel}
       </button>

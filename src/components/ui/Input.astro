@@ -1,8 +1,8 @@
 ---
-interface Props { id: string; name: string; type?: string; label: string; required?: boolean; }
+interface Props { id: string; name: string; type?: astroHTML.JSX.HTMLInputTypeAttribute; label: string; required?: boolean; }
 const { id, name, type = 'text', label, required = false } = Astro.props;
 ---
 <label class="block text-sm" for={id}>
-  <span>{label}</span>
-  <input id={id} name={name} type={type} required={required} class="mt-1 w-full rounded border border-slate-300 px-3 py-2" />
+  <span class="font-semibold text-slate-700">{label}</span>
+  <input id={id} name={name} type={type} required={required} class="input-control mt-1.5" />
 </label>

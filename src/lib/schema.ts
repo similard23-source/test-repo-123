@@ -2,7 +2,7 @@ export function organizationSchema(baseUrl: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'AIUXSLABS',
+    name: 'AIUXLabs',
     url: baseUrl,
     logo: `${baseUrl}/favicon.svg`
   };
@@ -12,7 +12,7 @@ export function websiteSchema(baseUrl: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'AIUXSLABS',
+    name: 'AIUXLabs',
     url: baseUrl,
     potentialAction: {
       '@type': 'SearchAction',

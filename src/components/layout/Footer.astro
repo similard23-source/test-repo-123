@@ -1,14 +1,33 @@
 ---
 import Container from './Container.astro';
 ---
-<footer class="border-t border-slate-200 bg-white py-8 text-sm text-slate-600">
+<footer class="mt-12 border-t border-slate-200/80 bg-white/80 py-10 text-sm text-slate-600 backdrop-blur">
   <Container>
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <p>© {new Date().getFullYear()} AIUXSLABS</p>
-      <div class="flex gap-4">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
+    <div class="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <a href="/" class="flex items-center gap-3 text-base font-black text-slate-950 no-underline">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-950 text-xs font-black text-white">AI</span>
+          <span>AIUXLabs</span>
+        </a>
+        <p class="mt-3 max-w-sm text-slate-600">Practical AI automation tools and service workflows for SMB, ecommerce, and operations teams.</p>
+      </div>
+      <div>
+        <p class="font-bold text-slate-950">Tools</p>
+        <div class="mt-3 grid gap-2">
+          <a href="/ai-roi-calculator" class="no-underline hover:text-brand-700">AI ROI Calculator</a>
+          <a href="/shopify-roas-calculator" class="no-underline hover:text-brand-700">Shopify ROAS Calculator</a>
+          <a href="/sop-generator" class="no-underline hover:text-brand-700">SOP Generator</a>
+        </div>
+      </div>
+      <div>
+        <p class="font-bold text-slate-950">Company</p>
+        <div class="mt-3 grid gap-2">
+          <a href="/automation-service" class="no-underline hover:text-brand-700">Automation Service</a>
+          <a href="/privacy" class="no-underline hover:text-brand-700">Privacy</a>
+          <a href="/terms" class="no-underline hover:text-brand-700">Terms</a>
+        </div>
       </div>
     </div>
+    <p class="mt-8 border-t border-slate-200 pt-6 text-xs text-slate-500">© {new Date().getFullYear()} AIUXLabs. Built for practical automation decisions.</p>
   </Container>
 </footer>

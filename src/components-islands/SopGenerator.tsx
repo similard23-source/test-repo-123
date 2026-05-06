@@ -6,32 +6,32 @@ export default function SopGenerator() {
   const output = buildSopDraft(form);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="grid gap-3 md:grid-cols-2">
         {Object.entries(form).map(([key, value]) => (
           <label key={key} className="block text-sm">
-            <span className="mb-1 block font-medium">{key}</span>
+            <span className="mb-1.5 block font-bold capitalize text-slate-700">{key}</span>
             {key === 'steps' ? (
-              <textarea className="h-28 w-full rounded border border-slate-300 px-3 py-2" value={value} onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))} />
+              <textarea className="input-control h-28" value={value} onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))} />
             ) : (
-              <input className="w-full rounded border border-slate-300 px-3 py-2" value={value} onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))} />
+              <input className="input-control" value={value} onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))} />
             )}
           </label>
         ))}
       </div>
-      <div className="rounded-lg border border-slate-200 bg-white p-4">
-        <pre className="whitespace-pre-wrap text-sm">{output}</pre>
+      <div className="surface-card">
+        <pre className="whitespace-pre-wrap rounded-lg bg-slate-50 p-4 text-sm leading-6 text-slate-800">{output}</pre>
         <div className="mt-3 flex gap-2">
-          <button className="rounded bg-brand-600 px-3 py-2 text-sm font-semibold text-white" onClick={() => navigator.clipboard.writeText(output)}>Copy</button>
-          <button className="rounded border border-slate-300 px-3 py-2 text-sm">Download markdown (soon)</button>
+          <button className="btn-primary px-4 py-2 text-sm" onClick={() => navigator.clipboard.writeText(output)}>Copy</button>
+          <button className="btn-secondary px-4 py-2 text-sm">Download markdown (soon)</button>
         </div>
 
-        <div className="mt-4 rounded-xl border-2 border-brand-300 bg-brand-100 p-4 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Basic mode</p>
+        <div className="mt-4 rounded-lg border border-brand-200 bg-brand-50 p-4 shadow-sm">
+          <p className="text-xs font-bold uppercase text-brand-700">Basic mode</p>
           <p className="mt-1 text-sm text-slate-800">
             This is a baseline SOP generator. For advanced templates, richer exports, and progressive workflows, create an account.
           </p>
-          <a href="/signup" className="mt-3 inline-block rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white no-underline">
+          <a href="/signup" className="btn-primary mt-3 px-4 py-2 text-sm">
             Unlock advanced generator
           </a>
         </div>

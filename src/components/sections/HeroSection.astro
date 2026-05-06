@@ -9,12 +9,57 @@ interface Props {
 
 const { eyebrow, title, subtitle, primaryCta, secondaryCta } = Astro.props;
 ---
-<section class="bg-gradient-to-b from-brand-50 to-transparent py-14 sm:py-20">
-  <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-  <p class="mt-4 max-w-2xl text-lg text-slate-700">{subtitle}</p>
-  <p class="mt-2 text-sm font-medium uppercase tracking-wider text-brand-700">{eyebrow}</p>
-  <div class="mt-6 flex gap-3">
-    <a href={primaryCta.href} class="rounded-md bg-brand-600 px-4 py-2 font-semibold text-white no-underline">{primaryCta.label}</a>
-    <a href={secondaryCta.href} class="rounded-md border border-slate-300 px-4 py-2 font-semibold no-underline">{secondaryCta.label}</a>
+<section class="section-pad text-center">
+  <div class="mx-auto max-w-4xl">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="mt-5 text-4xl font-black leading-tight text-slate-950 sm:text-6xl">
+      <span class="gradient-text">{title}</span>
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg font-medium leading-8 text-slate-600 sm:text-xl">{subtitle}</p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href={primaryCta.href} class="btn-primary">{primaryCta.label}</a>
+      <a href={secondaryCta.href} class="btn-secondary">{secondaryCta.label}</a>
+    </div>
+  </div>
+
+  <div class="app-frame mx-auto mt-12 max-w-5xl overflow-hidden text-left">
+    <div class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-3">
+      <div class="flex gap-1.5">
+        <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
+        <span class="h-3 w-3 rounded-full bg-[#ffbd2e]"></span>
+        <span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
+      </div>
+      <p class="text-xs font-bold uppercase text-slate-500">Automation workspace</p>
+    </div>
+    <div class="grid gap-4 p-4 md:grid-cols-[1.1fr_0.9fr] md:p-6">
+      <div class="rounded-lg bg-slate-950 p-5 text-white">
+        <p class="text-xs font-bold uppercase text-brand-200">Workflow brief</p>
+        <h2 class="mt-3 text-2xl font-black leading-tight">Model impact, pick a process, launch a repeatable workflow.</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg bg-white/10 p-3">
+            <p class="text-xs text-slate-300">Step 01</p>
+            <p class="mt-1 font-bold">Calculate</p>
+          </div>
+          <div class="rounded-lg bg-white/10 p-3">
+            <p class="text-xs text-slate-300">Step 02</p>
+            <p class="mt-1 font-bold">Prioritize</p>
+          </div>
+          <div class="rounded-lg bg-white/10 p-3">
+            <p class="text-xs text-slate-300">Step 03</p>
+            <p class="mt-1 font-bold">Automate</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid gap-3">
+        <div class="rounded-lg border border-brand-100 bg-brand-50 p-4">
+          <p class="text-sm font-bold text-brand-800">AI action</p>
+          <p class="mt-1 text-sm text-slate-700">Summarize task context and route the next owner.</p>
+        </div>
+        <div class="rounded-lg border border-cyan-100 bg-cyan-50 p-4">
+          <p class="text-sm font-bold text-slate-950">Profit check</p>
+          <p class="mt-1 text-sm text-slate-700">Compare ROI, ROAS, and SOP readiness before buildout.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>

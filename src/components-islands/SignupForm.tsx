@@ -1,3 +1,4 @@
+import type { SyntheticEvent } from 'react';
 import { useState } from 'react';
 
 export default function SignupForm() {
@@ -6,7 +7,7 @@ export default function SignupForm() {
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setStatus('');
@@ -34,10 +35,10 @@ export default function SignupForm() {
   }
 
   return (
-    <form className="space-y-3" onSubmit={onSubmit}>
-      <label className="block text-sm"><span>Email</span><input className="mt-1 w-full rounded border border-slate-300 px-3 py-2" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-      <label className="block text-sm"><span>Password</span><input className="mt-1 w-full rounded border border-slate-300 px-3 py-2" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-      <button className="w-full rounded bg-brand-600 px-4 py-2 font-semibold text-white disabled:opacity-60" type="submit" disabled={loading}>{loading ? 'Creating...' : 'Create account'}</button>
+    <form className="space-y-4" onSubmit={onSubmit}>
+      <label className="block text-sm"><span className="font-bold text-slate-700">Email</span><input className="input-control mt-1.5" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+      <label className="block text-sm"><span className="font-bold text-slate-700">Password</span><input className="input-control mt-1.5" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+      <button className="btn-primary w-full disabled:opacity-60" type="submit" disabled={loading}>{loading ? 'Creating...' : 'Create account'}</button>
       {status ? <p className="text-sm text-slate-600">{status}</p> : null}
     </form>
   );
